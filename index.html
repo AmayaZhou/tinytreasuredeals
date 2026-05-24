@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TinyTreasureDeals – Cute Baby Deals Under $30</title>
+  <meta name="description" content="Daily curated baby & mom deals under $30. Diapers, bibs, pacifiers, bath toys & more — all adorably affordable!">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <!-- ✅ REPLACE WITH YOUR ADSENSE CODE -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <style>
+    :root {
+      --pink:      #ffb3c6;
+      --pink-deep: #ff6b9d;
+      --lilac:     #d4b8f0;
+      --lilac-deep:#9b72d6;
+      --mint:      #b5ead7;
+      --mint-deep: #3bbf8a;
+      --sky:       #bde0fe;
+      --sky-deep:  #5aaff5;
+      --yellow:    #ffeaa7;
+      --yellow-deep:#f9c840;
+      --peach:     #ffd6b3;
+      --peach-deep:#ff9a5c;
+      --white:     #ffffff;
+      --soft-bg:   #fff5f8;
+      --text:      #3d2040;
+      --text-mid:  #8a5a7a;
+      --radius:    20px;
+      --shadow:    0 6px 28px rgba(255,107,157,0.13);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', sans-serif; background: var(--soft-bg); color: var(--text); }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(90deg, #ffb3c6 0%, #d4b8f0 50%, #bde0fe 100%);
+      padding: 0 2rem;
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+      box-shadow: 0 3px 18px rgba(255,107,157,0.18);
+    }
+    .logo { font-family: 'Pacifico', cursive; font-size: 1.6rem; color: var(--white); text-shadow: 1px 2px 8px rgba(155,114,214,0.3); }
+    .logo span { color: var(--yellow); }
+    nav { display: flex; gap: 1.2rem; align-items: center; }
+    nav a {
+      color: var(--white);
+      text-decoration: none; font-size: 0.88rem; font-weight: 700;
+      background: rgba(255,255,255,0.25); padding: 0.3rem 0.9rem;
+      border-radius: 99px; transition: background 0.2s;
+    }
+    nav a:hover { background: rgba(255,255,255,0.5); color: var(--text); }
+    nav a.nav-gift {
+      background: var(--yellow); color: var(--text);
+      box-shadow: 0 2px 10px rgba(249,200,64,0.4);
+    }
+    nav a.nav-gift:hover { background: var(--yellow-deep); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #ffcce0 0%, #e8d5f5 40%, #c5eaff 100%);
+      padding: 4rem 2rem 3.5rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '🌸🍭🌈🧁🎀🦋🌟💕';
+      position: absolute; top: 10px; left: 0; right: 0;
+      font-size: 1.5rem; letter-spacing: 2rem;
+      opacity: 0.25; white-space: nowrap; overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--pink-deep); color: white;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; padding: 0.3rem 1.1rem;
+      border-radius: 99px; margin-bottom: 1rem;
+      box-shadow: 0 3px 12px rgba(255,107,157,0.35);
+    }
+    .hero h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      color: var(--text); line-height: 1.2;
+      max-width: 680px; margin: 0 auto 1rem;
+    }
+    .hero h1 em { color: var(--pink-deep); font-style: normal; }
+    .hero p {
+      font-size: 1.05rem; color: var(--text-mid);
+      max-width: 480px; margin: 0 auto 2rem; font-weight: 600;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-cta {
+      display: inline-block;
+      font-weight: 800; padding: 0.85rem 2rem;
+      border-radius: 99px; text-decoration: none; font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .hero-cta:hover { transform: translateY(-3px); }
+    .cta-pink { background: var(--pink-deep); color: white; box-shadow: 0 4px 18px rgba(255,107,157,0.4); }
+    .cta-yellow { background: var(--yellow-deep); color: var(--text); box-shadow: 0 4px 18px rgba(249,200,64,0.35); }
+
+    /* ── AD BANNER ── */
+    .ad-banner {
+      background: #fff0f5; border: 2px dashed #ffb3c6;
+      text-align: center; padding: 1.2rem;
+      font-size: 0.82rem; color: var(--pink-deep);
+      margin: 1.8rem auto; max-width: 728px; border-radius: 12px;
+    }
+
+    /* ── PRICE BADGE STRIP ── */
+    .price-strip {
+      background: linear-gradient(90deg, var(--pink-deep), var(--lilac-deep));
+      color: white; text-align: center;
+      padding: 0.6rem 1rem; font-size: 0.9rem; font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .price-strip span { background: var(--yellow); color: var(--text); padding: 0.1rem 0.6rem; border-radius: 6px; margin-left: 0.4rem; }
+
+    /* ── LAYOUT ── */
+    .site-wrap {
+      max-width: 1200px; margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid; grid-template-columns: 1fr 300px; gap: 2.5rem;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.7rem; color: var(--text); margin-bottom: 0.2rem;
+    }
+    .section-sub { color: var(--text-mid); font-size: 0.9rem; font-weight: 600; margin-bottom: 1.6rem; }
+
+    /* ── FILTER TABS ── */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
+    .tab {
+      padding: 0.4rem 1.1rem; border-radius: 99px;
+      border: 2px solid var(--pink);
+      background: white; font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem; font-weight: 700; color: var(--text-mid);
+      cursor: pointer; transition: all 0.18s;
+    }
+    .tab:hover { border-color: var(--pink-deep); color: var(--pink-deep); }
+    .tab.active { background: var(--pink-deep); border-color: var(--pink-deep); color: white; }
+
+    /* ── DEAL GRID ── */
+    .deals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.4rem; }
+
+    /* ── DEAL CARD ── */
+    .deal-card {
+      background: white; border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column;
+      border: 2px solid transparent;
+    }
+    .deal-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 40px rgba(255,107,157,0.2);
+      border-color: var(--pink);
+    }
+
+    /* card color themes */
+    .card-img {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.2rem; position: relative;
+    }
+    .card-img.c-pink    { background: linear-gradient(135deg, #ffe0ec, #ffd6f0); }
+    .card-img.c-lilac   { background: linear-gradient(135deg, #eedff8, #ddd0f5); }
+    .card-img.c-mint    { background: linear-gradient(135deg, #d4f5e9, #c2eedc); }
+    .card-img.c-sky     { background: linear-gradient(135deg, #daeeff, #cce5ff); }
+    .card-img.c-yellow  { background: linear-gradient(135deg, #fff4cc, #ffeaa7); }
+    .card-img.c-peach   { background: linear-gradient(135deg, #ffe8d5, #ffd6b3); }
+
+    .badge {
+      position: absolute; top: 10px; left: 10px;
+      font-size: 0.7rem; font-weight: 800;
+      padding: 0.22rem 0.65rem; border-radius: 8px; letter-spacing: 0.4px;
+    }
+    .badge-hot   { background: #ff6b9d; color: white; }
+    .badge-new   { background: #3bbf8a; color: white; }
+    .badge-under { background: var(--yellow-deep); color: var(--text); }
+
+    .card-body { padding: 1rem 1.1rem 1.3rem; flex: 1; display: flex; flex-direction: column; }
+    .card-brand { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-mid); margin-bottom: 0.25rem; }
+    .card-title { font-size: 0.97rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.5rem; flex: 1; }
+    .card-rating { font-size: 0.8rem; color: #f4a427; margin-bottom: 0.5rem; }
+    .card-rating span { color: var(--text-mid); }
+    .price-row { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+    .price-now { font-size: 1.45rem; font-weight: 900; color: var(--pink-deep); }
+    .price-was { font-size: 0.88rem; color: #bbb; text-decoration: line-through; }
+    .price-save { font-size: 0.72rem; font-weight: 800; background: #fff0f5; color: var(--pink-deep); padding: 0.15rem 0.5rem; border-radius: 5px; }
+
+    .cta-btn {
+      display: block; text-align: center;
+      font-weight: 800; padding: 0.65rem;
+      border-radius: 12px; text-decoration: none; font-size: 0.87rem;
+      transition: opacity 0.18s, transform 0.15s;
+    }
+    .cta-btn:hover { opacity: 0.88; transform: scale(0.98); }
+    .btn-pink   { background: var(--pink-deep); color: white; }
+    .btn-lilac  { background: var(--lilac-deep); color: white; }
+    .btn-mint   { background: var(--mint-deep); color: white; }
+    .btn-sky    { background: var(--sky-deep); color: white; }
+    .btn-yellow { background: var(--yellow-deep); color: var(--text); }
+    .btn-peach  { background: var(--peach-deep); color: white; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.6rem; }
+    .sidebar-card {
+      background: white; border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.3rem;
+    }
+    .sidebar-card h3 { font-family: 'Pacifico', cursive; font-size: 1.1rem; margin-bottom: 0.9rem; color: var(--text); }
+
+    .newsletter input {
+      width: 100%; padding: 0.6rem 0.9rem;
+      border: 2px solid var(--pink); border-radius: 10px;
+      font-family: 'Nunito', sans-serif; font-size: 0.88rem;
+      margin-bottom: 0.7rem; outline: none;
+    }
+    .newsletter input:focus { border-color: var(--pink-deep); }
+    .newsletter button {
+      width: 100%; padding: 0.65rem;
+      background: var(--pink-deep); color: white;
+      border: none; border-radius: 10px;
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+      cursor: pointer; font-size: 0.9rem; transition: background 0.18s;
+    }
+    .newsletter button:hover { background: var(--lilac-deep); }
+
+    .top-list { list-style: none; }
+    .top-list li {
+      padding: 0.6rem 0; border-bottom: 1.5px dashed #ffe0ec;
+      font-size: 0.85rem; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    }
+    .top-list li:last-child { border-bottom: none; }
+    .top-list .pct { background: #fff0f5; color: var(--pink-deep); font-weight: 800; font-size: 0.75rem; padding: 0.15rem 0.45rem; border-radius: 6px; white-space: nowrap; }
+
+    .gift-sidebar-card {
+      background: linear-gradient(135deg, #fff0f5, #f0e8ff);
+      border: 2px dashed var(--pink);
+      border-radius: var(--radius); padding: 1.3rem; text-align: center;
+    }
+    .gift-sidebar-card .gift-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .gift-sidebar-card h3 { font-family: 'Pacifico', cursive; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .gift-sidebar-card p { font-size: 0.83rem; color: var(--text-mid); font-weight: 600; margin-bottom: 0.9rem; }
+    .gift-sidebar-card a {
+      display: block; background: var(--pink-deep); color: white;
+      text-decoration: none; padding: 0.6rem 1rem; border-radius: 10px;
+      font-weight: 800; font-size: 0.85rem; margin-bottom: 0.5rem;
+      transition: background 0.18s;
+    }
+    .gift-sidebar-card a:hover { background: var(--lilac-deep); }
+    .gift-sidebar-card a.walmart-btn { background: #0071ce; }
+    .gift-sidebar-card a.walmart-btn:hover { background: #005ba1; }
+
+    .ad-sidebar {
+      background: #fff5fb; border: 2px dashed var(--pink);
+      text-align: center; padding: 2.5rem 1rem;
+      font-size: 0.8rem; color: var(--pink-deep); font-weight: 700;
+      border-radius: var(--radius); min-height: 250px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(90deg, #ffb3c6 0%, #d4b8f0 50%, #bde0fe 100%);
+      color: var(--text); text-align: center;
+      padding: 2rem; font-size: 0.82rem; font-weight: 600; line-height: 1.7;
+    }
+    footer a { color: var(--text); text-decoration: underline; }
+    .footer-disclaimer { max-width: 700px; margin: 0.5rem auto 0; font-size: 0.74rem; color: rgba(61,32,64,0.55); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .site-wrap { grid-template-columns: 1fr; }
+      .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    }
+    @media (max-width: 560px) {
+      nav { display: none; }
+      .sidebar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Tiny<span>Treasure</span>Deals</div>
+  <nav>
+    <a href="#">Diapers</a>
+    <a href="#">Feeding</a>
+    <a href="#">Bath & Care</a>
+    <a href="#">Toys</a>
+    <a href="baby-welcome-kit.html" class="nav-gift">🎁 Free Gift Bags!</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">💕 All Deals Under $30!</div>
+  <h1>Adorable Baby Deals <em>You'll Love</em></h1>
+  <p>Cute, affordable finds for your little one — updated every single day 🌸</p>
+  <div class="hero-ctas">
+    <a href="#deals" class="hero-cta cta-pink">🛍️ Shop Today's Deals</a>
+    <a href="baby-welcome-kit.html" class="hero-cta cta-yellow">🎁 Free Baby Gift Bags</a>
+  </div>
+</section>
+
+<!-- PRICE STRIP -->
+<div class="price-strip">
+  🎉 Every deal on this page is <span>Under $30</span> — great gifts, great savings!
+</div>
+
+<!-- TOP AD BANNER -->
+<div style="padding: 0 1.5rem;">
+  <div class="ad-banner">
+    📢 AdSense Banner (728×90) — Replace with your &lt;ins class="adsbygoogle"&gt; code
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="site-wrap" id="deals">
+  <main>
+    <h2 class="section-title">🌟 Today's Cute Picks</h2>
+    <p class="section-sub">Updated May 24, 2026 · All prices under $30 · Verified on Amazon</p>
+
+    <div class="filter-tabs">
+      <button class="tab active">All</button>
+      <button class="tab">Diapers</button>
+      <button class="tab">Feeding</button>
+      <button class="tab">Bath & Care</button>
+      <button class="tab">Toys</button>
+      <button class="tab">Clothing</button>
+      <button class="tab">Safety</button>
+    </div>
+
+    <div class="deals-grid">
+
+      <!-- 1 -->
+      <div class="deal-card">
+        <div class="card-img c-pink">🧷<span class="badge badge-hot">🔥 HOT</span></div>
+        <div class="card-body">
+          <div class="card-brand">Pampers</div>
+          <div class="card-title">Pure Protection Newborn Diapers, Size 1 (50 ct)</div>
+          <div class="card-rating">★★★★★ <span>4.8 (32,000+)</span></div>
+          <div class="price-row">
+            <span class="price-now">$17.94</span>
+            <span class="price-was">$24.99</span>
+            <span class="price-save">−28%</span>
+          </div>
+          <a href="https://www.amazon.com/s?k=pampers+pure+protection+newborn+diapers&tag=YOURTAG-20" class="cta-btn btn-pink" target="_blank" rel="nofollow sponsored">View on Amazon 🛒</a>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="deal-card">
+        <div class="card-img c-mint">🍼<span class="badge badge-new">NEW</span></div>
+        <div class="card-body">
+          <div class="card-brand">Dr. Brown's</div>
+          <div class="card-title">Natural Flow Anti-Colic Baby Bottles, 4 oz (4-Pack)</div>
+          <div class="card-rating">★★★★★ <span>4.7 (28,000+)</span></div>
+          <div class="price-row">
+            <span class="price-now">$19.99</span>
+            <span class="price-was">$27.99</span>
+            <span class="price-save">−29%</span>
+          </div>
+          <a href="https://www.amazon.com/s?k=dr+browns+natural+flow+bottles+4oz+4pack&tag=YOURTAG-20" class="cta-btn btn-mint" target="_blank" rel="nofollow sponsored">View on Amazon 🛒</a>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="deal-card">
+        <div class="card-img c-yellow">🛁</div>
+        <div class="card-body">
+          <div class="card-brand">Aveeno Baby</div>
+          <div class="card-title">Wash & Shampoo Gentle Bath Set (Gift Pack)</div>
+          <div class="card-rating">★★★★★ <span>4.9 (19,500+)</span></div>
+          <div class="price-row">
+            <span class="price-now">$14.97</span>
+            <span class="price-was">$21.99</span>
+            <span class="price-save">−32%</span>
+          </div>
+          <a href="https://www.amazon.com/s?k=aveeno+baby+wash+shampoo+gift+set&tag=YOURTAG-20" class="cta-btn btn-yellow" target="_blank" rel="nofollow sponsored">View on Amazon 🛒</a>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="deal-card">
+        <div class="card-img c-lilac">🎀<span class="badge badge-hot">🔥 HOT</span></div>
+        <div class="card-body">
+          <div class="card-brand">Burt's Bees Baby</div>
+          <div class="card-title">Organic Cotton Onesies Bodysuits (5-Pack, 0-3M)</div>
+          <div class="card-rating">★★★★★ <span>4.8 (14,200+)</span></div>
+          <div class="price-row">
+            <span class="price-now">$22.99</span>
+            <span class="price-was">$32.99</span>
+            <span class="price-save">−30%</span>
+          </div>
+          <a href="https://www.amazon.com/s?k=burts+bees+baby+organic+onesies+5pack&tag=YOURTAG-20" class="cta-btn btn-lilac" target="_blank" rel="nofollow sponsored">View on Amazon 🛒</a>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="deal-card">
+        <div class="card-img c-sky">🌙</div>
+        <div class="card-body">
+          <div class="card-brand">Munchkin</div>
+          <div class="card-title">White Hot Safety Bath Ducks (3-Pack) + Thermometer</div>
+          <div class="card-rating">★★★★☆ <span>4.6 (9,800+)</span></div>
+          <div class="price-row">
+            <span class="price-now">$12.49</span>
+            <span class="price-was">$17.99</span>
+            <span class="price-save">−31%</span>
+          </div>
+          <a href="https://www.amazon.com/s?k=munchkin+white+hot+safety+bath+ducks&tag=YOURTAG-20" class="cta-btn btn-sky" target="_blank" rel="nofollow sponsored">View on Amazon 🛒</a>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="deal-card">
+        <div class="card-img c-peach">🌀</div>
+        <div class="card-body">
+          <div class="card-brand">WubbaNub</div>
+          <div class="card-title">Infant Pacifier — Plush Pink Giraffe (0–6 months)</div>
+          <div class="card-rating">★★★★★ <span>4.8 (22,000+)</span></div>
+          <div class="price-row">
+            <span class="price-now">$13.99</span>
+            <span class="price-was">$19.99</span>
+            <span class="price-save">−30%</span>
+          </div>
+          <a href="https://www.amazon.com/s?k=wubbanub+infant+pacifier+pink+giraffe&tag=YOURTAG-20" class="cta-btn btn-peach" target="_blank" rel="nofollow sponsored">View on Amazon 🛒</a>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="deal-card">
+        <div class="card-img c-mint">🧴<span class="badge badge-under">Under $10!</span></div>
+        <div class="card-body">
+          <div class="card-brand">Aquaphor</div>
+          <div class="card-title">Baby Healing Ointment Diaper Rash Cream (14 oz)</div>
+          <div class="card-rating">★★★★★ <span>4.9 (55,000+)</span></div>
+          <div class="price-row">
+            <span class="price-now">$9.97</span>
+            <span class="price-was">$14.99</span>
+            <span class="price-save">−34%</span>
+          </div>
+          <a href="https://www.amazon.com/s?k=aquaphor+baby+healing+ointment+14oz&tag=YOURTAG-20" class="cta-btn btn-mint" target="_blank" rel="nofollow sponsored">View on Amazon 🛒</a>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="deal-card">
+        <div class="card-img c-pink">🌿</div>
+        <div class="card-body">
+          <div class="card-brand">Fridababy</div>
+          <div class="card-title">NoseFrida Nasal Aspirator + SnotSucker Filters (20ct)</div>
+          <div class="card-rating">★★★★★ <span>4.8 (41,000+)</span></div>
+          <div class="price-row">
+            <span class="price-now">$18.49</span>
+            <span class="price-was">$24.99</span>
+            <span class="price-save">−26%</span>
+          </div>
+          <a href="https://www.amazon.com/s?k=fridababy+nosefrida+nasal+aspirator&tag=YOURTAG-20" class="cta-btn btn-pink" target="_blank" rel="nofollow sponsored">View on Amazon 🛒</a>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="deal-card">
+        <div class="card-img c-lilac">🧸<span class="badge badge-hot">🔥 HOT</span></div>
+        <div class="card-body">
+          <div class="card-brand">Skip Hop</div>
+          <div class="card-title">Bandana Bibs (6-Pack) — Soft Drool Bibs with Snaps</div>
+          <div class="card-rating">★★★★★ <span>4.7 (18,600+)</span></div>
+          <div class="price-row">
+            <span class="price-now">$24.99</span>
+            <span class="price-was">$34.99</span>
+            <span class="price-save">−29%</span>
+          </div>
+          <a href="https://www.amazon.com/s?k=skip+hop+bandana+bibs+6+pack&tag=YOURTAG-20" class="cta-btn btn-lilac" target="_blank" rel="nofollow sponsored">View on Amazon 🛒</a>
+        </div>
+      </div>
+
+    </div><!-- /deals-grid -->
+
+    <!-- GIFT BAG PROMO BANNER -->
+    <div style="margin-top:2.5rem; background:linear-gradient(135deg,#fff0f5,#f0e8ff); border:2px solid var(--pink); border-radius:var(--radius); padding:2rem; text-align:center;">
+      <div style="font-size:2.5rem; margin-bottom:0.6rem;">🎁✨🍼</div>
+      <h3 style="font-family:'Pacifico',cursive;font-size:1.5rem;margin-bottom:0.5rem;">Did You Know? You Can Get a FREE Baby Welcome Kit!</h3>
+      <p style="color:var(--text-mid);font-weight:600;margin-bottom:1.2rem;">Target & Walmart both offer free baby welcome gift bags worth $50+ for expecting moms — totally free!</p>
+      <a href="baby-welcome-kit.html" style="display:inline-block;background:var(--pink-deep);color:white;text-decoration:none;padding:0.8rem 2rem;border-radius:99px;font-weight:800;font-size:0.95rem;box-shadow:0 4px 18px rgba(255,107,157,0.35);">See How to Get Yours 🎀</a>
+    </div>
+
+    <!-- MID AD -->
+    <div class="ad-banner" style="margin-top:2rem;">
+      📢 AdSense In-Feed (responsive) — Replace with your AdSense code
+    </div>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card newsletter">
+      <h3>🌸 Deal Alerts</h3>
+      <p style="font-size:0.85rem;color:var(--text-mid);font-weight:600;margin-bottom:1rem;">Get cute baby deals under $30 in your inbox every morning!</p>
+      <input type="email" placeholder="your@email.com"/>
+      <button>Subscribe Free 💕</button>
+    </div>
+
+    <div class="gift-sidebar-card">
+      <div class="gift-icon">🎁</div>
+      <h3>Free Baby Gift Bags!</h3>
+      <p>Target & Walmart give expecting moms FREE welcome kits. Don't miss out!</p>
+      <a href="baby-welcome-kit.html">🎯 Target Welcome Kit</a>
+      <a href="baby-welcome-kit.html" class="walmart-btn">🛒 Walmart Free Box</a>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>💸 Best Savings</h3>
+      <ul class="top-list">
+        <li>Aquaphor Baby 14oz <span class="pct">−34%</span></li>
+        <li>Burt's Bees Onesies 5pk <span class="pct">−30%</span></li>
+        <li>WubbaNub Pacifier <span class="pct">−30%</span></li>
+        <li>Skip Hop Bibs 6pk <span class="pct">−29%</span></li>
+        <li>Dr. Brown's Bottles 4pk <span class="pct">−29%</span></li>
+        <li>Pampers Pure 50ct <span class="pct">−28%</span></li>
+      </ul>
+    </div>
+
+    <div class="ad-sidebar">
+      📢 AdSense Sidebar (300×250)<br>Replace with your &lt;ins&gt; code
+    </div>
+
+    <div class="sidebar-card">
+      <h3>📅 Upcoming Sales</h3>
+      <ul class="top-list">
+        <li>Amazon Prime Day <span style="font-size:0.78rem;color:var(--text-mid)">July 2026</span></li>
+        <li>Back-to-School <span style="font-size:0.78rem;color:var(--text-mid)">Aug 2026</span></li>
+        <li>Prime Big Deal Days <span style="font-size:0.78rem;color:var(--text-mid)">Oct 7–8</span></li>
+        <li>Black Friday <span style="font-size:0.78rem;color:var(--text-mid)">Nov 2026</span></li>
+      </ul>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <strong>TinyTreasureDeals 🌸</strong> &nbsp;·&nbsp;
+    <a href="#">About</a> &nbsp;·&nbsp;
+    <a href="baby-welcome-kit.html">Free Gift Bags</a> &nbsp;·&nbsp;
+    <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="#">Disclosure</a> &nbsp;·&nbsp;
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-disclaimer">
+    TinyTreasureDeals is a participant in the Amazon Services LLC Associates Program.
+    We earn commissions from qualifying purchases. Prices verified at time of posting and subject to change.
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
